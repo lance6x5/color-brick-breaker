@@ -1,0 +1,11 @@
+{
+  "name": "color-brick-breaker",
+  "private": true,
+  "description": "Brickshift: Break bricks. Shift colours. Change everything. A Silverlight DevTech game. Zero dependencies, no build step; this file only marks .js files as ES modules for `node --test`.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "test": "node --test"
+  }
+}

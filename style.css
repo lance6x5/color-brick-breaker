@@ -1,0 +1,20 @@
+/* Brickshift: game-specific styling on top of style.base.css (colours come from arcade.config.js). */
+
+body {
+  background:
+    radial-gradient(1100px 560px at 10% -10%, rgb(255 138 31 / 16%), transparent 60%),
+    radial-gradient(900px 520px at 110% 110%, rgb(47 139 255 / 18%), transparent 60%),
+    var(--bg);
+}
+
+.stage canvas {
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px rgb(141 107 255 / 40%),
+    0 0 28px rgb(255 138 31 / 22%),
+    0 18px 40px rgb(0 0 0 / 45%);
+}
+
+.arcade-dialog {
+  border-color: rgb(255 138 31 / 60%);
+}
