@@ -6,6 +6,29 @@ All notable changes to Brickshift are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Changed
+
+- **A new look: a late-1970s home console.** The game screen now sits in a woodgrain cabinet beside a ribbed black control deck with chrome switches (Difficulty, Select, Help, Sound, Pause) and a red, orange and yellow stripe band. Bricks are chunky and flat with a soft screen glow, the score reads like a segmented display, and titles use stacked stripe lettering. New typefaces: Audiowide for headings and the score, Rubik for everything else (bundled with the game, no downloads).
+- **Light and dark themes** that follow your system setting: a daylight living room with warm wood and cream, or lights off with only the screen glowing.
+- **Menus look like cartridge labels**: How to Play, Pause and Game over are printed labels on black cartridge shells.
+- **How to Play is easier to scan**: shorter text and a picture of each colour-shift brick (Fire, Multi-ball, Wide). The start screen also shows the three powers before you serve.
+- **Clearer big moments**: "Level clear" and "Game over" now get a full-screen title card with a stripe wipe and the bonus, and a lost ball flashes the bottom of the screen.
+- **Phones**: the screen fills the width and all the controls sit together under it, within thumb reach, instead of two rows of big buttons above the game.
+- Reduced motion now turns off particles, shake, pulsing bricks, stripe wipes and the screen glow entirely.
+- Screen readers hear when a level starts or is cleared, when a power kicks in, when a ball is lost and when the game ends.
+
+### Added
+
+- **Game select**: every level you reach is unlocked on a shelf of cartridges (each with a mini map of the level). Start your next game on any unlocked level from the Select switch, the cartridge slot, the pause menu, the game-over screen or the L key. Kid and Pro progress are saved separately on your device.
+- **Thumb strip** on touch screens: slide along the ribbed strip under the screen to steer, so your thumb never covers the ball; tap it to serve.
+- **Undo for Kid/Pro switches**: flipping the Difficulty switch mid-game still starts a new game, but an Undo label now brings the old game back (paused) for a few seconds.
+
+### Fixed
+
+- The game-over screen no longer shows a stray word "null" when you didn't beat your best score.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
@@ -25,5 +48,6 @@ All notable changes to Brickshift are documented here. The format is based on
 - Studio credit in the footer (Silverlight DevTech mark, copyright, license link and "More apps" link), a "More games" link in the header, `LICENSE.md` (PolyForm Noncommercial 1.0.0), README License and Trademarks sections.
 - Built on the Family Arcade kit (`shared/`, unchanged), with plain-Node unit tests and a dependency-free headless-browser smoke test.
 
-[Unreleased]: https://github.com/lance6x5/color-brick-breaker/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lance6x5/color-brick-breaker/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lance6x5/color-brick-breaker/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lance6x5/color-brick-breaker/releases/tag/v1.0.0

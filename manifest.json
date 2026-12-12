@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0a1330",
-  "theme_color": "#0a1330",
+  "background_color": "#e9dabd",
+  "theme_color": "#1c1714",
   "categories": ["games", "kids", "entertainment"],
   "icons": [
     { "src": "./icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

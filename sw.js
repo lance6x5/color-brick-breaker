@@ -7,7 +7,7 @@
 // Cross-origin requests (e.g. the anonymous visit counter) are never cached or intercepted.
 
 const GAME_ID = 'color-brick-breaker';
-const CACHE_VERSION = '1.0.0';
+const CACHE_VERSION = '1.1.0';
 const CACHE_PREFIX = `familyArcade-${GAME_ID}-`;
 const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
 
@@ -21,6 +21,11 @@ const ASSETS = [
   './arcade.config.js',
   './version.js',
   './manifest.json',
+  './fonts/audiowide-latin-400-normal.woff2',
+  './fonts/rubik-latin-400-normal.woff2',
+  './fonts/rubik-latin-500-normal.woff2',
+  './fonts/rubik-latin-700-normal.woff2',
+  './art/woodgrain.svg',
   './shared/arcade.js',
   './shared/audio.js',
   './shared/engine.js',

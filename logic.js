@@ -243,13 +243,29 @@ export function levelBonus(levelNo) {
 
 // ------------------------------------------------------------------ game state
 
-export function createGame(mode = 'kid', seed = 1) {
+/** Clamp a requested starting level (0-based) to the levels that exist. */
+export function clampLevel(level) {
+  const n = Math.floor(Number(level));
+  return Number.isFinite(n) ? clamp(n, 0, LEVELS.length - 1) : 0;
+}
+
+/**
+ * Game select progress: the highest level (0-based) a player may start from.
+ * `saved` is the stored value (string, number or null); `reachedLevel` the level just reached.
+ */
+export function recordReached(saved, reachedLevel = 0) {
+  const prev = saved === null || saved === undefined || saved === '' ? 0 : clampLevel(saved);
+  return Math.max(prev, clampLevel(reachedLevel));
+}
+
+/** startLevel (0-based) lets Game select start a run at any level the player has reached. */
+export function createGame(mode = 'kid', seed = 1, startLevel = 0) {
   const cfg = MODES[mode] || MODES.kid;
   const g = {
     mode,
     cfg,
     rng: createRng(seed),
-    level: 0,
+    level: clampLevel(startLevel),
     loop: 0,
     score: 0,
     lives: cfg.lives,

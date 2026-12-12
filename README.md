@@ -20,9 +20,10 @@ Bounce the ball off your paddle to break every brick. Clear a level and the next
 
 | | Keyboard | Touch / mouse |
 | --- | --- | --- |
-| Move the paddle | ← → or A / D | The paddle follows your finger or the mouse |
-| Launch the ball | Space, Enter or ↑ | Tap / click |
-| Pause / resume | P or Esc | Pause button |
+| Move the paddle | ← → or A / D | The paddle follows your finger or the mouse, or slide your thumb along the strip under the screen (touch screens) |
+| Serve the ball | Space, Enter or ↑ | Tap / click |
+| Game select (choose a level) | L | Select switch, or the cartridge in the slot |
+| Pause / resume | P or Esc | Pause switch |
 
 ### Colour-shift bricks
 
@@ -41,6 +42,14 @@ Every active power shows as a chip at the top of the play field with its icon, a
 - Hit the ball with the edge of the paddle to send it off at a steep angle (up to 60 degrees).
 - Kid and Pro best scores are saved separately on your device. Switching modes starts a new game.
 
+### Game select
+
+Every level you reach is unlocked in **Game select**, a shelf of cartridges with a little map of each level. Pick one to start your next game there (score starts at 0). Kid and Pro progress are saved separately on your device. Game select opens from the Select switch, the cartridge slot on wide screens, the pause menu, the game-over screen, or the L key.
+
+### Switching Kid / Pro
+
+Switching the Difficulty switch starts a new game. If you flip it by accident mid-game, an **Undo** label appears for a few seconds and brings your game back, paused.
+
 How to Play opens automatically on your first visit and any time from the **?** button. The game pauses by itself when you switch tabs. Sound is synthesized in the browser; the mute button mutes every Family Arcade game on this site.
 
 ### Levels
@@ -53,7 +62,9 @@ How to Play opens automatically on your first visit and any time from the **?** 
 - **Robust swept circle-vs-rectangle collision**: every step the ball is tested against the exact Minkowski sum of each brick, wall and the paddle (4 offset faces + 4 rounded corners), and contacts are resolved in time order. The ball never tunnels through a brick, even at thousands of pixels per second (unit-tested at 6,000 to 30,000 px/s).
 - Fixed-timestep game loop, so the game runs at the same speed on 60 Hz and 120 Hz screens; crisp on high-DPI screens.
 - Works offline after the first visit (great for car trips) and can be installed as an app: an **Install app** button appears in the header when your browser supports it (on iPhone/iPad it shows the Share > Add to Home Screen steps).
-- Respects `prefers-reduced-motion` (gentler shake, fewer particles, no blinking).
+- A late-1970s console look: the screen sits in a woodgrain cabinet next to a ribbed black control deck with chrome switches. It follows your system theme: a daylight living room in light mode, lights off with a glowing screen in dark mode.
+- Respects `prefers-reduced-motion`: no particles, shake, pulses, stripe wipes or screen glow.
+- Screen-reader announcements for levels, powers, lost balls and game over.
 - Colour is never the only cue: power bricks and timer chips also carry an icon and a label.
 - Kid-safe: no ads, no accounts, no links out except the homepage, feedback and license links.
 
@@ -84,12 +95,14 @@ GitHub Pages serves the `main` branch root as-is (`.nojekyll` is present). Every
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `style.css` | The game page and its game-specific styles |
+| `index.html`, `style.css` | The game page (cabinet, control deck, thumb strip) and its light/dark console styles |
+| `fonts/` | Audiowide and Rubik (woff2, Latin subset, SIL OFL 1.1; see `THIRD-PARTY-NOTICES.md`) |
+| `art/woodgrain.svg` | The cabinet's woodgrain texture |
 | `game.js` | Rendering, effects, input and wiring to the kit |
 | `logic.js` | Pure game rules: levels, swept collision, ball/paddle physics, powers, scoring (unit-tested) |
 | `arcade.config.js` | Per-game kit configuration (id, brand, version, repo, colours, How to Play text) |
 | `version.js` | The version shown in the footer and pause menu |
-| `shared/` | The **Family Arcade kit** (unchanged copy): `arcade.js`, `install.js` + `install.css`, `audio.js`, `scores.js`, `input.js`, `ui.js`, `fx.js`, `engine.js`, `feedback.js`, `visits.js` |
+| `shared/` | The **Family Arcade kit**: `arcade.js`, `install.js` + `install.css`, `audio.js`, `scores.js`, `input.js`, `ui.js`, `fx.js`, `engine.js`, `feedback.js`, `visits.js` |
 | `style.base.css` | Kit base styles (header, dialogs, footer) |
 | `sw.js`, `manifest.json`, `icons/` | PWA files |
 | `tests/` | `logic.test.mjs` (game), `kit.test.mjs`, `helpers.mjs`, `smoke.mjs` (kit) |
@@ -128,7 +141,7 @@ Brickshift follows [Semantic Versioning](https://semver.org/):
 - **MINOR**: new features (new levels, powers, modes, options).
 - **PATCH**: bug fixes.
 
-The current version is shown in the footer and the pause menu ("Brickshift v1.0.0"). All changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The current version is shown in the footer and the pause menu ("Brickshift v1.1.0"). All changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
@@ -138,7 +151,7 @@ Brickshift is **source-available**, not open source in the OSI sense. It is lice
 - **Commercial use needs a separate license:** this includes selling it, hosting it as a paid service, or using it inside a business product. Commercial licenses are available from Silverlight DevTech; to ask, open a [GitHub issue on this repo](https://github.com/lance6x5/color-brick-breaker/issues).
 - **Redistribution:** anyone who shares a copy must keep [LICENSE.md](LICENSE.md) and its `Required Notice:` line.
 
-There are no third-party dependencies; all code, art and sound are original.
+There are no third-party code dependencies; all code, art and sound are original. The two bundled typefaces (Audiowide and Rubik) are under the SIL Open Font License 1.1; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Trademarks
 

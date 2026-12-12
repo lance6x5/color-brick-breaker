@@ -221,7 +221,7 @@ export function createUI({ config, scores, audio, store = null }) {
     go.d.classList.toggle('is-new', !!isNew);
     const modeLabel = mode === 'pro' ? 'Pro Mode' : 'Kid Mode';
     go.body.replaceChildren(
-      isNew ? el('p', { class: 'celebrate', 'aria-hidden': 'true', text: '★ ★ ★' }) : null,
+      ...(isNew ? [el('p', { class: 'celebrate', 'aria-hidden': 'true', text: '★ ★ ★' })] : []), // never pass null: replaceChildren would print "null"
       el('dl', { class: 'score-list' },
         el('dt', { text: 'Score' }), el('dd', { class: 'big', text: String(score) }),
         el('dt', { text: `Best (${modeLabel})` }), el('dd', { text: best === null || best === undefined ? '—' : String(best) }),

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {
   W, H, TOP, COLS, BALL_R, PADDLE_Y, SHIELD_Y, MODES, LEVELS, POWERS, LOOP_SPEEDUP, MIN_VY_RATIO,
   createRng, parseLevel, speedFor, levelNumber, circleRectOverlap, sweepCircleRect, reflect, paddleBounce,
-  normalizeVelocity, brickPoints, createGame, stepGame, nextLevel, bricksLeft, currentSpeed, moveBall
+  normalizeVelocity, brickPoints, createGame, stepGame, nextLevel, bricksLeft, currentSpeed, moveBall,
+  clampLevel, recordReached
 } from '../logic.js';
 
 const DT = 1 / 60;
@@ -286,4 +287,29 @@ test('paddle moving into a ball scoops it upward instead of swallowing it', () =
   const ev = [];
   moveBall(g, g.balls[0], DT, ev);
   assert.ok(g.balls[0].y < PADDLE_Y);
+});
+
+test('Game select: a run can start at any level and keeps the normal rules', () => {
+  const g = createGame('kid', 3, 3);
+  assert.equal(g.level, 3);
+  assert.equal(levelNumber(g), 4);
+  assert.equal(g.score, 0);
+  assert.equal(g.lives, MODES.kid.lives);
+  assert.equal(bricksLeft(g), parseLevel(LEVELS[3]).length);
+  assert.ok(g.balls[0].held, 'the ball waits on the paddle');
+  nextLevel(g);
+  assert.equal(g.level, 4);
+  assert.equal(createGame('pro', 1, 99).level, LEVELS.length - 1, 'clamped to the last level');
+  assert.equal(createGame('pro', 1, -2).level, 0);
+  assert.equal(createGame('pro', 1, 'junk').level, 0);
+  assert.equal(clampLevel(2.7), 2);
+});
+
+test('Game select: progress only ever grows and survives bad stored values', () => {
+  assert.equal(recordReached(null, 0), 0);
+  assert.equal(recordReached('2', 1), 2, 'replaying an earlier level keeps progress');
+  assert.equal(recordReached('2', 4), 4);
+  assert.equal(recordReached('nonsense', 1), 1);
+  assert.equal(recordReached(undefined), 0);
+  assert.equal(recordReached('40', 0), LEVELS.length - 1);
 });
